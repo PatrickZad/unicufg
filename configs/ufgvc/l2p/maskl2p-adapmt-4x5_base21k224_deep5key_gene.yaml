@@ -1,0 +1,83 @@
+MODEL:
+  META_ARCHITECTURE: MaskL2PAdaPmtReg
+  PIXEL_MEAN: [127.5, 127.5, 127.5] # 255 * 0.5
+  PIXEL_STD: [127.5, 127.5, 127.5]
+
+  VIT:
+    NAME: "prompt_vit_base_patch16_224.augreg_in21k"
+    PRETRAIN: True
+    DROP_RATE: 0.
+    ATTN_DROP_RATE: 0.
+    DROP_PATH_RATE: 0.
+    GLOBAL_POOL: "token"
+  
+  PROMPT:
+    L2P: # refer to the 5-dataset config
+      PROMPTED_LAYERS: [0,1,2,3,4]
+      DEEP_PROMPT_KEY: True
+      N_COMPONENTS: 20
+      COMPONENT_LENTH: 5
+      TOP_K: 4
+      VOTING: False
+      REGULARIZE_FACTOR: 0.5
+      TRANSFER_PROMPTS: True
+      TRANSFER_PROMPT_KEYS: False
+      REPRESENTATION_TYPE: "prompt"
+
+  HEADS:
+    EPISODE_NUM_CLASSES: [222,222,222,222,222]
+
+  LOSSES:
+    CE:
+      EPSILON: 0.
+      SCALE: 0.5
+
+INPUT:
+  SIZE_TRAIN: [440,]
+  SIZE_TEST: [384,]
+
+  CROP:
+    ENABLED: True
+    DIRECT_CROP: True
+    SIZE: [384,]
+
+  FLIP:
+    ENABLED: True
+
+DATALOADER:
+  SAMPLER_TRAIN: TrainingSampler
+  NUM_WORKERS: 8
+
+SOLVER:
+  MAX_EPOCH: 160
+  AMP:
+    ENABLED: False
+
+  OPT: Adam
+  SCHED: CosineAnnealingLR
+
+  BASE_LR: 0.03
+  MOMENTUM: 0.9
+  NESTEROV: False
+
+  BIAS_LR_FACTOR: 1.
+  WEIGHT_DECAY: 0.
+  WEIGHT_DECAY_BIAS: 0.
+  IMS_PER_BATCH: 16
+
+  ETA_MIN_LR: 3.0e-4 # x0.01
+
+  WARMUP_FACTOR: 0.1
+  WARMUP_ITERS: 0
+
+  CHECKPOINT_PERIOD: 80
+
+TEST:
+  EVAL_PERIOD: 10
+  IMS_PER_BATCH: 64
+
+DATASETS:
+  TRAIN_SEQUENCE: "soy_gene_sequence"
+  TEST_SEQUENCE: "soy_gene_sequence"
+
+OUTPUT_DIR: output/gene/maskl2p-adapmt-4x5_base21k224_deep5key_gene_fix

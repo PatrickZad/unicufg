@@ -1,0 +1,79 @@
+MODEL:
+  META_ARCHITECTURE: HiDeTII
+  PIXEL_MEAN: [127.5, 127.5, 127.5] # 255 * 0.5
+  PIXEL_STD: [127.5, 127.5, 127.5]
+
+  VIT:
+    NAME: "prefix_prompt_vit_base_patch16_224.augreg_in21k"
+    PRETRAIN: True
+    DROP_RATE: 0.
+    ATTN_DROP_RATE: 0.
+    DROP_PATH_RATE: 0.
+    GLOBAL_POOL: "token"
+  
+  PROMPT:
+    HIDE: 
+      TII:
+        N_CLUSTERS_PER_CLS: 3 # num sample can be < 10
+        CA_LR: 0.005
+        CRCT_EPOCHS: 30
+
+  HEADS:
+    EPISODE_NUM_CLASSES: [222,222,222,222,222]
+
+  LOSSES:
+    CE:
+      EPSILON: 0.
+      SCALE: 1.
+
+INPUT:
+  SIZE_TRAIN: [440,]
+  SIZE_TEST: [384,]
+
+  CROP:
+    ENABLED: True
+    DIRECT_CROP: True
+    SIZE: [384,]
+
+  FLIP:
+    ENABLED: True
+
+DATALOADER:
+  SAMPLER_TRAIN: TrainingSampler
+  NUM_WORKERS: 8
+
+SOLVER:
+  MAX_EPOCH: 20
+  AMP:
+    ENABLED: False
+
+  OPT: Adam
+  SCHED: MultiStepLR
+
+  STEPS: (30, )
+
+  BASE_LR: 0.0005
+  MOMENTUM: 0.9
+  NESTEROV: False
+
+  BIAS_LR_FACTOR: 1.
+  WEIGHT_DECAY: 0.
+  WEIGHT_DECAY_BIAS: 0.
+  IMS_PER_BATCH: 16
+
+  ETA_MIN_LR: 5.0e-6 # x0.01
+
+  WARMUP_FACTOR: 0.1
+  WARMUP_ITERS: 0
+
+  CHECKPOINT_PERIOD: 10
+
+TEST:
+  EVAL_PERIOD: 5
+  IMS_PER_BATCH: 64
+
+DATASETS:
+  TRAIN_SEQUENCE: "soy_gene_sequence"
+  TEST_SEQUENCE: "soy_gene_sequence"
+
+OUTPUT_DIR: output/gene/hidetii_base21k224

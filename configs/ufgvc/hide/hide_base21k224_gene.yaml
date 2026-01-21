@@ -1,0 +1,58 @@
+_BASE_: "./hidetii_base21k224_gene.yaml"
+MODEL:
+  META_ARCHITECTURE: HiDeWTP_TAP
+  
+  PROMPT:
+    HIDE: 
+      WTP:
+        PROMPTED_LAYERS: [0,1,2,3,4]
+        PROMPT_LENTH: 20
+        MOMENTUM: 0.01
+        N_CLUSTERS_PER_CLS: 3
+        REGULARIZE_FACTOR: 0.5
+        REPRESENTATION_TYPE: "token"
+        TII_DIR: "output/gene/hidetii_base21k224"
+      TAP:
+        CA_LR: 0.005
+        CRCT_EPOCHS: 30
+
+SOLVER:
+  MAX_EPOCH: 160
+  AMP:
+    ENABLED: False
+
+  OPT: Adam
+  SCHED: CosineAnnealingLR
+
+  BASE_LR: 0.003
+  MOMENTUM: 0.9
+  NESTEROV: False
+
+  BIAS_LR_FACTOR: 1.
+  PEFT_LR_FACTOR: 10.
+  WEIGHT_DECAY: 0.
+  WEIGHT_DECAY_BIAS: 0.
+  IMS_PER_BATCH: 16
+
+  ETA_MIN_LR: 3.0e-5 # x0.01
+
+  WARMUP_FACTOR: 0.1
+  WARMUP_ITERS: 0
+
+  CHECKPOINT_PERIOD: 80
+
+  CLIP_GRADIENTS:
+    ENABLED: True
+    CLIP_VALUE: 1.0
+    CLIP_TYPE: "norm"
+    NORM_TYPE: 2.0
+
+TEST:
+  EVAL_PERIOD: 10
+  IMS_PER_BATCH: 64
+
+DATASETS:
+  TRAIN_SEQUENCE: "soy_gene_sequence"
+  TEST_SEQUENCE: "soy_gene_sequence"
+
+OUTPUT_DIR: output/gene/hide_base21k224

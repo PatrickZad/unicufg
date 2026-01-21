@@ -1,0 +1,17 @@
+from fastreid.modeling.meta_arch import META_ARCH_REGISTRY,build_model
+
+from .l2p import MaskL2P, AdaL2P,DomainMaskL2P,InterProMaskL2P,InterProKeyMaskL2P,DualInterProMaskL2P,PostProKeyMaskL2P,InterProTripKeyMaskL2P,SigmoidMaskL2P,InterProProjKeyMaskL2P,InterProTripProjKeyMaskL2P,MaskL2PAdaReg,MaskL2PAdaClsReg,MaskL2PAdaNextClsReg,MaskL2PAdaClsRegRevClsKD,MaskL2PPtClsReg,DomainMaskL2PAdaClsReg,MaskL2PFullPtAdaClsReg
+from .fix import FixP,FixPFirst,DomainFixP,DomainFixPFirst
+
+from .dualp import DualPrompt,DomainDualPrompt
+from .codap import CodaPrompt,CodaPromptLocalCls,DomainCodaPromptLocalCls
+from .lae import LaePrompt,LaePrefix,LaeAdapter,LaeLora
+from .sprompts import SPrompts,DomainSPrompts
+from .hidep import HiDeTII,HiDeWTP_TAP
+from .plain_fix import PlainFix
+from .sparse_mofix import SparseMoFixP,SparseMoFixMLP
+from .cls_relation_mo import ClsRelationSparseMoP,ClsRelationSparseMoMLP
+from .task_infer import InterProtoContrastKeyLearner,InterProtoContrastOrthKeyLearner,InterClusterProtoContrastKeyLearner,InterClusterProtoBiContrastKeyLearner
+from .proto_learner import InterProtoLearner,InterDirectProtoLearner,DomainInterProtoLearner,DomainInterDirectProtoLearner,SimInterProtoLearner,JointProtoLearner,SimSingleInterProtoLearner,RelReducedInterProtoLearner
+from .cls_fuse import ProtoClsFuseP,DualProtoClsFuseP,ProtoClsFusePTopk
+from .vqptompt import VQPrompt,VQPromptPost
